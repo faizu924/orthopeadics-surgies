@@ -112,7 +112,7 @@ export const AppointmentsPage = ({
               Appointments
             </h1>
             <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--text-muted)' }}>
-              Select a patient from the queue or click any appointment card to open their EMR
+              Select a patient from the queue or click any appointment card to view details, then click Start Consultation to open their EMR
             </p>
           </div>
         </div>
@@ -273,10 +273,8 @@ export const AppointmentsPage = ({
                 <div
                   key={apt.id}
                   className="card"
-                  onClick={() => onOpenEmr(apt.patientId)}
                   style={{
                     gridColumn: 'span 2',
-                    cursor: 'pointer',
                     borderColor: '#38bdf8',
                     boxShadow: '0 6px 20px rgba(14, 165, 233, 0.08)',
                     display: 'grid',
@@ -313,7 +311,7 @@ export const AppointmentsPage = ({
                     </span>
                   </div>
 
-                  {/* Right: Numbered Appointment Details + Complete / Not Came / Consult Buttons */}
+                  {/* Right: Numbered Appointment Details + Complete / Not Came / Start Consultation Buttons */}
                   <div>
                     <div
                       style={{
@@ -426,7 +424,7 @@ export const AppointmentsPage = ({
                         onClick={() => onOpenEmr(apt.patientId)}
                       >
                         <Stethoscope size={14} />
-                        Consult
+                        Start Consultation
                       </button>
                     </div>
                   </div>
@@ -439,7 +437,7 @@ export const AppointmentsPage = ({
               <div
                 key={apt.id}
                 className="card"
-                onClick={() => onOpenEmr(apt.patientId)}
+                onClick={() => setSelectedId(apt.id)}
                 style={{
                   cursor: 'pointer',
                   display: 'flex',
