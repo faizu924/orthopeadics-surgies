@@ -81,14 +81,6 @@ export const AppointmentsPage = ({
     setNewModalOpen(false);
   };
 
-  // Order cards so selected card is first (spans 2 columns cleanly at top-left of grid)
-  const orderedCards = useMemo(() => {
-    if (!selectedId) return filtered;
-    const sel = filtered.find((a) => a.id === selectedId);
-    if (!sel) return filtered;
-    return [sel, ...filtered.filter((a) => a.id !== selectedId)];
-  }, [filtered, selectedId]);
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {/* Top Banner Card (matches Image 2) */}
@@ -262,10 +254,11 @@ export const AppointmentsPage = ({
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
+            gridAutoFlow: 'dense',
             gap: 16,
           }}
         >
-          {orderedCards.map((apt) => {
+          {filtered.map((apt) => {
             const isExpanded = apt.id === selectedId;
 
             if (isExpanded) {
