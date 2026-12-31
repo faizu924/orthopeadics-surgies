@@ -205,7 +205,7 @@ export const DashboardPage = ({
       </div>
 
       {/* Middle 3-Column Row: Today's Appointments | Today's Surgery Schedule | Orthopaedic Patients Overview */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 16 }}>
         {/* Card 1: Today's Appointments Timeline */}
         <div className="card">
           <div className="card-header">
@@ -390,7 +390,7 @@ export const DashboardPage = ({
       </div>
 
       {/* Bottom 2-Column Row: Clinical Alerts | Quick Actions */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', gap: 16 }}>
         <div className="card">
           <div className="card-header">
             <div className="card-title-group">

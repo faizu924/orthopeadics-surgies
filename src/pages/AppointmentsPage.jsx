@@ -159,6 +159,7 @@ export const AppointmentsPage = ({
 
       {/* Main Split: Left Patient Queue + Right 3-Column Card Grid */}
       <div
+        className="appointments-layout"
         style={{
           display: 'grid',
           gridTemplateColumns: 'minmax(255px, 0.82fr) minmax(0, 2.35fr)',
@@ -251,6 +252,7 @@ export const AppointmentsPage = ({
 
         {/* Right: 3-Column Appointment Cards Grid */}
         <div
+          className="appointments-cards-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
@@ -265,7 +267,7 @@ export const AppointmentsPage = ({
               return (
                 <div
                   key={apt.id}
-                  className="card"
+                  className="card appointments-card-expanded"
                   style={{
                     gridColumn: 'span 2',
                     borderColor: '#38bdf8',

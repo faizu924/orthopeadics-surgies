@@ -57,6 +57,10 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button,
@@ -66,18 +70,25 @@ textarea {
   font-family: inherit;
 }
 
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 /* App Shell Layout - Fixed Header & Floating Bottom Nav without Layout Shift */
 .app-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   background: #f8fafc;
-  padding-top: 84px;
-  padding-bottom: 92px;
+  padding-top: calc(84px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
 }
 
 .page-container {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 16px 24px 32px;
+  padding: 16px max(24px, env(safe-area-inset-right, 24px)) 32px max(24px, env(safe-area-inset-left, 24px));
 }
 
 /* Top Header */
@@ -87,19 +98,46 @@ textarea {
   left: 0;
   right: 0;
   z-index: 50;
-  height: 70px;
+  height: calc(70px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) max(24px, env(safe-area-inset-right, 24px)) 0 max(24px, env(safe-area-inset-left, 24px));
   background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-light);
   box-shadow: 0 2px 12px rgba(15, 45, 75, 0.04);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  gap: 12px;
   transform: translateY(0);
   opacity: 1;
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
   will-change: transform, opacity;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-primary);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.mobile-menu-btn:hover {
+  background: var(--bg-soft-blue);
+  border-color: #bfdbfe;
+  color: var(--blue-600);
+}
+
+.mobile-drawer-backdrop {
+  display: none;
 }
 
 .top-header.is-hidden {
@@ -690,6 +728,7 @@ textarea {
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .clinical-table {
@@ -869,6 +908,10 @@ textarea {
   .brand-dept-badge {
     display: none;
   }
+
+  .emr-main-grid {
+    grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.8fr) !important;
+  }
 }
 
 @media (max-width: 1120px) {
@@ -885,17 +928,185 @@ textarea {
     grid-column: 2;
     grid-row: 1;
   }
+
+  .top-header {
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+  }
+
+  .page-container {
+    padding: 16px 16px 32px;
+  }
+}
+
+@media (max-width: 960px) {
+  .appointments-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .emr-main-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 @media (max-width: 900px) {
   .header-nav {
     display: none;
   }
-  .page-container {
-    padding: 14px 14px 28px;
+
+  .mobile-menu-btn {
+    display: inline-flex;
   }
+
+  .bottom-nav-wrap {
+    display: none !important;
+  }
+
+  .app-shell {
+    padding-top: calc(76px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(15, 23, 42, 0.42);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 84vw);
+    background: #ffffff;
+    border-right: 1px solid var(--border-light);
+    box-shadow: var(--shadow-float);
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 16px));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .mobile-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobile-drawer-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .mobile-drawer-item:hover {
+    background: #f8fafc;
+    color: var(--blue-600);
+  }
+
+  .mobile-drawer-item.active {
+    background: #e0f2fe;
+    color: #0284c7;
+    border-color: #bae6fd;
+    font-weight: 600;
+  }
+
+  .page-container {
+    padding: 14px max(14px, env(safe-area-inset-right, 14px)) 28px max(14px, env(safe-area-inset-left, 14px));
+  }
+
   .form-grid-2 {
     grid-template-columns: 1fr;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+  }
+
+  .emr-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .emr-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-header {
+    height: calc(64px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 12px 0;
+  }
+
+  .brand-group {
+    gap: 10px;
+  }
+
+  .brand-logo-img {
+    height: 28px !important;
+  }
+
+  .brand-dept-caption {
+    font-size: 9.5px !important;
+  }
+
+  .appointments-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .appointments-card-expanded {
+    grid-column: span 1 !important;
+    grid-template-columns: 1fr !important;
+    padding: 16px !important;
+  }
+
+  .emr-grid-3,
+  .emr-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-card {
+    max-height: 92dvh;
+    border-radius: 14px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }
 

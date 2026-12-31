@@ -190,6 +190,7 @@ export const PatientEmrPage = ({
 
       {/* Three-Column EMR Layout (matches Image 3) */}
       <div
+        className="emr-main-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'minmax(250px, 0.9fr) minmax(0, 1.85fr) minmax(250px, 0.9fr)',
@@ -341,6 +342,7 @@ export const PatientEmrPage = ({
             </div>
 
             <div
+              className="emr-grid-4"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
@@ -406,7 +408,7 @@ export const PatientEmrPage = ({
                 <h2 className="card-title" style={{ fontSize: 15 }}>Consultation Timeline</h2>
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
+            <div className="emr-grid-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
               {timelineCards.map((tc, idx) => (
                 <div
                   key={idx}
@@ -451,7 +453,7 @@ export const PatientEmrPage = ({
           </div>
 
           {/* 4 Metric Cards Row (matches Image 3) */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12 }}>
+          <div className="emr-grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12 }}>
             {[
               { val: patient.totalVisits, label: 'Total Visits' },
               { val: patient.doctorConsultations, label: 'Doctor Consultations' },
@@ -475,7 +477,7 @@ export const PatientEmrPage = ({
           </div>
 
           {/* Bottom 2-Column Row: Next Appointment (green card) + Messenger / Clinical Notes */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14 }}>
+          <div className="emr-grid-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 14 }}>
             <div
               style={{
                 background: 'var(--bg-pastel-green)',
